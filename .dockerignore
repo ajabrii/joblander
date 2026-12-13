@@ -1,0 +1,8 @@
+*
+!joblander/
+!dashboard/
+!config.example.json
+!profile.example.json
+dashboard/node_modules
+dashboard/dist
+**/__pycache__

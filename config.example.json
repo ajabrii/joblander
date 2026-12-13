@@ -1,0 +1,26 @@
+{
+  "wants": "Junior or entry-level software engineer roles, or internships. Remote, or in my country.",
+  "include_title": ["software", "engineer", "developer", "backend", "back-end", "frontend", "front-end", "full stack", "fullstack", "full-stack", "python", "typescript", "data", "devops", "ai", "machine learning", "intern", "internship", "junior", "développeur", "developpeur", "ingénieur", "ingenieur", "stage", "stagiaire", "pfe"],
+  "exclude_title": ["senior", "sr", "sr.", "staff", "principal", "lead", "manager", "director", "head", "vp", "architect", "sales", "recruiter", "marketing", "confirmé", "confirmed", "expérimenté", "chef", "architecte", "directeur", "responsable"],
+  "prefer_location": [],
+  "country": "",
+  "junior_only": true,
+  "max_age_days": 21,
+  "min_score": 65,
+  "scan_every_minutes": 180,
+  "score_per_scan": 40,
+  "max_messages_per_scan": 8,
+  "model": "sonnet",
+  "sources": {
+    "remotive": true,
+    "remoteok": true,
+    "arbeitnow": true,
+    "jobicy": true,
+    "himalayas": true,
+    "weworkremotely": true,
+    "greenhouse": [],
+    "lever": [],
+    "ashby": [],
+    "smartrecruiters": []
+  }
+}

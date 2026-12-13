@@ -1,0 +1,9 @@
+.env
+data/
+profile.json
+__pycache__/
+dashboard/node_modules/
+dashboard/dist/
+*.tmp
+config.json
+.venv/

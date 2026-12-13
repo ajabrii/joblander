@@ -1,0 +1,19 @@
+{
+  "name": "Sam Example",
+  "email": "sam@example.com",
+  "phone": "+000 000 000 000",
+  "location": "Casablanca, Morocco",
+  "website": "https://example.com",
+  "links": ["https://github.com/sam-example", "https://linkedin.com/in/sam-example"],
+  "headlines": ["Junior software engineer"],
+  "summary": "Junior software engineer who builds web services in Python and TypeScript.",
+  "languages": "Arabic (native), English (strong), French (strong)",
+  "skills": ["Python", "TypeScript", "SQL", "Docker", "Git", "Linux"],
+  "experience": [
+    {"when": "2025", "role": "Software engineering intern", "org": "Example Co", "what": "Built internal tools."}
+  ],
+  "projects": [
+    {"id": "openhud", "name": "Todo API", "stack": "Python, SQL", "bullets": ["REST API with tests."], "show": true},
+    {"id": "chat", "name": "Chat app", "stack": "TypeScript", "bullets": ["Real-time rooms over WebSockets."], "show": true}
+  ]
+}

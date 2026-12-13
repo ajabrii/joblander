@@ -1,0 +1,20 @@
+services:
+  joblander:
+    build: .
+    restart: unless-stopped
+    ports:
+      # this machine only. See "Reach it from your phone" in the README before changing it.
+      - "${JOBLANDER_LISTEN:-127.0.0.1}:${JOBLANDER_PORT:-8765}:8765"
+    environment:
+      JOBLANDER_PASSWORD: ${JOBLANDER_PASSWORD:?set JOBLANDER_PASSWORD in .env}
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - joblander-data:/data
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    shm_size: 256mb
+
+volumes:
+  joblander-data:

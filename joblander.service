@@ -1,0 +1,13 @@
+[Unit]
+Description=joblander job hunt agent
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/Desktop/joblander
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/Desktop/joblander/.venv/bin/python -m joblander serve
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target
