@@ -15,6 +15,7 @@ const PATHS = {
   skipped: "M6 6l12 12M18 6L6 18",
   low: "M4 5h16l-6 7v6l-4 2v-8z",
   overview: "M5 20v-7M12 20V4M19 20v-11",
+  panel: "M4 5h16v14H4zM9 5v14",
   setup: "M12 9a3 3 0 100 6 3 3 0 000-6zM12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2",
   builder: "M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5",
   pipeline: "M3 9h5v6H3zM16 3h5v6h-5zM16 15h5v6h-5zM8 12h4V6h4M12 12v6h4",
@@ -50,19 +51,31 @@ const App = defineComponent({
     useEffect(() => {
       if (props.setup) setActive("setup");
     }, [props.setup]);
+    // the side bar folds down to icons, and stays the way you left it
+    const [folded, setFolded] = useState(() => localStorage.getItem("sidebar") === "folded");
+    const fold = () => {
+      localStorage.setItem("sidebar", folded ? "open" : "folded");
+      setFolded(!folded);
+    };
     const page = pages.find((p) => p.props.id === active) || pages[0];
     return (
-      <div className="shell">
+      <div className={folded ? "shell folded" : "shell"}>
         <nav className="sidebar" aria-label="Sections">
           <div className="brand"><Mark /><span>joblander</span></div>
           {pages.map(({ props: p }) => (
             <button key={p.id} type="button" className="nav-item" aria-current={p.id === page?.props.id ? "page" : undefined}
+              title={folded ? p.label : undefined}
               onClick={() => { setActive(p.id); history.replaceState(null, "", `#${p.id}`); }}>
               <Icon name={p.id} />
               <span>{p.label}</span>
               {p.count ? <em>{p.count}</em> : null}
             </button>
           ))}
+          <button type="button" className="nav-item fold" aria-expanded={!folded}
+            aria-label={folded ? "Expand side bar" : "Collapse side bar"} title={folded ? "Expand side bar" : undefined} onClick={fold}>
+            <Icon name="panel" />
+            <span>Collapse</span>
+          </button>
         </nav>
         <main className="workspace">
           {renderNode(props.notice)}
